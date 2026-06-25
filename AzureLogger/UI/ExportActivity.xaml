@@ -1,0 +1,121 @@
+﻿<Window x:Class="AzureLogger.UI.ExportActivity"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:AzureLogger.UI"
+        xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit"
+        mc:Ignorable="d"
+        Title="Export Activity" Height="477" Width="600" Background="#f7f7f7" HorizontalAlignment="Center" VerticalAlignment="Center" ResizeMode="NoResize" WindowStartupLocation="CenterScreen">
+
+    <!-- Elrendezés -->
+    <Grid Margin="40">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" MinHeight="60" />
+            <RowDefinition Height="Auto" MinHeight="60" />
+            <RowDefinition Height="Auto" MinHeight="60" />
+            <RowDefinition Height="Auto" MinHeight="60" />
+            <RowDefinition Height="Auto" MinHeight="60" />
+            <RowDefinition />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Cím -->
+        <TextBlock Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2"
+                   Text="Export Activity Filters" 
+                   FontSize="28" 
+                   FontWeight="Bold" 
+                   Foreground="#333"
+                   HorizontalAlignment="Left"
+                   Margin="0,0,0,20" Width="328" />
+
+        <Label Grid.Row="1" Grid.Column="0"
+               Content="Select Squad:"
+               FontSize="16"
+               VerticalAlignment="Center"
+               HorizontalAlignment="Left" Height="31" Width="106" />
+
+        <ComboBox x:Name="SquadSelectorCb"
+                  ItemsSource="{Binding Squads}" 
+                  Width="300"
+                  HorizontalAlignment="Left"
+                  VerticalAlignment="Center"
+                  FontSize="14"
+                  Padding="8"
+                  Background="White"
+                  BorderBrush="#ccc" 
+                  Grid.ColumnSpan="2" 
+                  Margin="142,0,0,0"
+                  IsEditable="False"
+                  BorderThickness="1" Height="37" Grid.Row="1" SelectionChanged="SquadSelectorCb_SelectionChanged"/>
+
+        <!-- Évek Label -->
+        <Label Grid.Row="2" Grid.Column="0"
+               Content="Select Year:"
+               FontSize="16"
+               VerticalAlignment="Center"
+               HorizontalAlignment="Left" Height="31" Width="89" />
+
+        <ComboBox x:Name="YearsCB"
+                                ItemsSource="{Binding Years}" 
+                                Width="300"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Center"
+                                FontSize="14"
+                                Padding="8"
+                                Background="White"
+                                BorderBrush="#ccc" 
+                                Grid.ColumnSpan="2" 
+                                Margin="142,0,0,0"
+                                IsEditable="False"
+                                BorderThickness="1" Height="37" Grid.Row="2" SelectionChanged="YearsCB_SelectionChanged"/>
+
+        <!-- CheckComboBox Label -->
+        <Label Grid.Row="3" Grid.Column="0"
+               Content="Select Quarters:"
+               FontSize="16"
+               VerticalAlignment="Center"
+               HorizontalAlignment="Left" Height="32" Width="121" />
+
+        <!-- CheckComboBox -->
+        <xctk:CheckComboBox x:Name="quarterCB" Grid.Row="3"
+                            ItemsSource="{Binding Items}" 
+                            Width="300"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Center"
+                            FontSize="14"
+                            Padding="8"
+                            Background="White"
+                            BorderBrush="#ccc" 
+                            Grid.ColumnSpan="2" 
+                            Margin="142,0,0,0"
+                            BorderThickness="1" Height="34"/>
+
+        <!-- ProgressBar -->
+        <ProgressBar x:Name="progressBar" Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="2"
+                     Height="20"
+                     Margin="0,20,0,0"
+                     Visibility="Collapsed" />
+
+        <!-- Gomb -->
+        <Button x:Name="submitBtn" Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2"
+                Content="Submit"
+                Width="160"
+                Height="50"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Top"
+                Margin="10,20,0,0"
+                FontSize="16"
+                FontWeight="Bold"
+                Background="#007ACC"
+                Foreground="White"
+                BorderBrush="#005A9E"
+                BorderThickness="1"
+                Click="SubmitButton_Click" />
+
+    </Grid>
+</Window>

@@ -1,0 +1,21 @@
+﻿<Window x:Class="AzureLogger.UI.ModifyWorkItems"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Modify Work Items" Height="400" Width="400" Background="#f0f0f0"
+        WindowStartupLocation="CenterScreen" Topmost="True">
+    <Grid>
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="20">
+            <TextBlock Text="Work Item Details" FontSize="24" FontWeight="Bold" Foreground="#333" HorizontalAlignment="Center" Margin="0,0,0,10"/>
+            <TextBlock x:Name="WorkItemIdTextBlock" FontSize="16" Foreground="#333" HorizontalAlignment="Center" Margin="0,0,0,5"/>
+            <TextBlock x:Name="WorkItemTitleTextBlock" FontSize="16" Foreground="#333" HorizontalAlignment="Center" Margin="0,0,0,5" TextWrapping="Wrap" TextAlignment="Center" Width="300"/>
+            <TextBlock x:Name="WorkItemAssignedToTextBlock" FontSize="16" Foreground="#333" HorizontalAlignment="Center" Margin="0,0,0,20"/>
+            <Border BorderBrush="#ccc" BorderThickness="2" CornerRadius="10" Padding="10" Background="White">
+                <TextBlock x:Name="StopwatchTextBlock" FontSize="36" FontWeight="Bold" Foreground="#007ACC" Text="00:00:00" HorizontalAlignment="Center"/>
+            </Border>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="10">
+                <Button x:Name="StartButton" Content="Start" Click="StartButton_Click" Width="75" Margin="5" Background="#4CAF50" Foreground="White" FontWeight="Bold" BorderBrush="#388E3C"/>
+                <Button x:Name="StopButton" Content="Stop" Click="StopButton_Click" Width="75" Margin="5" Background="#F44336" Foreground="White" FontWeight="Bold" BorderBrush="#D32F2F"/>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</Window>

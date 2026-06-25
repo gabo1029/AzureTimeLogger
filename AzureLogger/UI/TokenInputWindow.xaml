@@ -1,0 +1,10 @@
+﻿<Window x:Class="AzureLogger.UI.TokenInputWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Token Configuration" Height="200" Width="400">
+    <Grid>
+        <Label Content="Please provide your Azure PAT token:" Margin="10,10,10,0" VerticalAlignment="Top"/>
+        <PasswordBox x:Name="PatInputBox" Margin="10,50,10,0" VerticalAlignment="Top" Height="30"/>
+        <Button Content="Save" Margin="10,100,10,0" VerticalAlignment="Top" Height="30" Click="SavePat_Click"/>
+    </Grid>
+</Window>
